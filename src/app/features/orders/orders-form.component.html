@@ -1,0 +1,71 @@
+<app-page-header [title]="isEdit ? 'Editar orden' : 'Nueva orden'" subtitle="Datos principales de la orden">
+  <button pButton type="button" class="p-button-sm p-button-outlined" icon="pi pi-arrow-left" label="Volver" (click)="back()"></button>
+</app-page-header>
+
+<p-card>
+  <form [formGroup]="form" (ngSubmit)="save()" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div class="md:col-span-2">
+      <label class="text-sm font-medium">Motivo</label>
+      <input pInputText class="w-full" formControlName="title" placeholder="Ej: Reparación de equipo" />
+      <small class="text-red-600" *ngIf="form.controls.title.touched && form.controls.title.invalid">Requerido</small>
+    </div>
+
+    <div class="md:col-span-2">
+      <label class="text-sm font-medium">Descripción</label>
+      <textarea pInputTextarea class="w-full" rows="4" formControlName="description" placeholder="Describe el trabajo a realizar"></textarea>
+      <small class="text-red-600" *ngIf="form.controls.description.touched && form.controls.description.invalid">Requerido</small>
+    </div>
+
+    <div>
+      <label class="text-sm font-medium">Cliente</label>
+      <p-dropdown
+        [options]="clients$ | async"
+        optionLabel="name"
+        optionValue="id"
+        placeholder="Selecciona un cliente"
+        formControlName="clientId"
+        styleClass="w-full"
+      ></p-dropdown>
+      <small class="text-red-600" *ngIf="form.controls.clientId.touched && form.controls.clientId.invalid">Requerido</small>
+    </div>
+
+    <div>
+      <label class="text-sm font-medium">Técnico</label>
+      <p-dropdown
+        [options]="technicians$ | async"
+        optionLabel="name"
+        optionValue="id"
+        placeholder="Selecciona un técnico"
+        formControlName="technicianId"
+        styleClass="w-full"
+      ></p-dropdown>
+      <small class="text-red-600" *ngIf="form.controls.technicianId.touched && form.controls.technicianId.invalid">Requerido</small>
+    </div>
+
+    <div>
+      <label class="text-sm font-medium">Programada para</label>
+      <p-calendar [showIcon]="true" formControlName="scheduledDate" styleClass="w-full" inputStyleClass="w-full"></p-calendar>
+    </div>
+
+    <div>
+      <label class="text-sm font-medium">Estado</label>
+      <p-dropdown
+        [options]="statusOptions$ | async"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="Estado"
+        formControlName="status"
+        styleClass="w-full"
+      ></p-dropdown>
+    </div>
+
+    <div class="md:col-span-2 flex justify-end gap-2 mt-2">
+      <button pButton type="button" class="p-button-outlined" label="Cancelar" (click)="back()"></button>
+      <button pButton type="submit" [disabled]="form.invalid || loading" icon="pi pi-save" label="Guardar"></button>
+    </div>
+  </form>
+
+  <div class="mt-4 text-xs text-slate-500">
+    Nota: Ajusta los campos/DTO si el backend maneja propiedades diferentes (mantener endpoints como fuente de verdad).
+  </div>
+</p-card>

@@ -1,0 +1,34 @@
+<app-page-header [title]="isEdit ? 'Editar técnico' : 'Nuevo técnico'" subtitle="Datos del técnico">
+  <button pButton type="button" class="p-button-sm p-button-outlined" icon="pi pi-arrow-left" label="Volver" (click)="back()"></button>
+</app-page-header>
+
+<p-card>
+  <form [formGroup]="form" (ngSubmit)="save()" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div>
+      <label class="text-sm font-medium">Nombre</label>
+      <input pInputText class="w-full" formControlName="name" placeholder="Nombre completo" />
+      <small class="text-red-600" *ngIf="form.controls.name.touched && form.controls.name.invalid">Requerido</small>
+    </div>
+
+    <div>
+      <label class="text-sm font-medium">Especialidad</label>
+      <input pInputText class="w-full" formControlName="specialty" placeholder="Ej: Electricidad, Plomería" />
+      <small class="text-red-600" *ngIf="form.controls.specialty.touched && form.controls.specialty.invalid">Requerido</small>
+    </div>
+
+    <div>
+      <label class="text-sm font-medium">Email</label>
+      <input pInputText class="w-full" formControlName="email" placeholder="correo@dominio.com" />
+    </div>
+
+    <div>
+      <label class="text-sm font-medium">Teléfono</label>
+      <input pInputText class="w-full" formControlName="phone" placeholder="+57 ..." />
+    </div>
+
+    <div class="md:col-span-2 flex justify-end gap-2 mt-2">
+      <button pButton type="button" class="p-button-outlined" label="Cancelar" (click)="back()"></button>
+      <button pButton type="submit" [disabled]="form.invalid || loading" icon="pi pi-save" label="Guardar"></button>
+    </div>
+  </form>
+</p-card>

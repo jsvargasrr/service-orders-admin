@@ -1,0 +1,101 @@
+<app-page-header title="Órdenes" subtitle="Listado, filtros y acciones rápidas">
+  <a routerLink="/app/orders/new" class="p-button p-button-sm" pButton icon="pi pi-plus" label="Nueva orden"></a>
+</app-page-header>
+
+<div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm mb-4">
+  <div class="grid grid-cols-1 md:grid-cols-6 gap-3">
+    <p-dropdown
+      [options]="statusOptions$ | async"
+      optionLabel="label"
+      optionValue="value"
+      [showClear]="true"
+      placeholder="Estado"
+      [formControl]="filters.controls.status"
+      styleClass="w-full"
+    ></p-dropdown>
+
+    <input pInputText class="w-full" placeholder="Técnico (nombre)" [formControl]="filters.controls.technician" />
+    <input pInputText class="w-full" placeholder="Especialidad" [formControl]="filters.controls.specialty" />
+    <input pInputText class="w-full" placeholder="Cliente (nombre)" [formControl]="filters.controls.client" />
+    <input pInputText class="w-full" placeholder="Documento" [formControl]="filters.controls.document" />
+
+    <div class="grid grid-cols-2 gap-3 md:col-span-6">
+      <p-calendar [showIcon]="true" placeholder="Desde" [formControl]="filters.controls.dateFrom" styleClass="w-full" inputStyleClass="w-full"></p-calendar>
+      <p-calendar [showIcon]="true" placeholder="Hasta" [formControl]="filters.controls.dateTo" styleClass="w-full" inputStyleClass="w-full"></p-calendar>
+    </div>
+  </div>
+
+  <div class="flex items-center justify-end gap-2 mt-3">
+    <button pButton type="button" class="p-button-sm p-button-outlined" icon="pi pi-filter-slash" label="Limpiar filtros" (click)="clearFilters()"></button>
+    <button pButton type="button" class="p-button-sm p-button-outlined" icon="pi pi-refresh" (click)="reload()"></button>
+  </div>
+</div>
+
+<div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+  <p-table
+    [value]="rows"
+    [paginator]="true"
+    [rows]="pageSize"
+    [totalRecords]="totalCount"
+    [lazy]="true"
+    [loading]="loading"
+    (onLazyLoad)="onLazyLoad($event)"
+    [rowHover]="true"
+    dataKey="id"
+  >
+    <ng-template pTemplate="header">
+      <tr>
+        <th pSortableColumn="id" class="w-24"># <p-sortIcon field="id"></p-sortIcon></th>
+        <th pSortableColumn="title">Motivo <p-sortIcon field="title"></p-sortIcon></th>
+        <th>Cliente</th>
+        <th>Técnico</th>
+        <th class="w-40">Estado</th>
+        <th class="w-56">Acciones</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-o>
+      <tr>
+        <td class="font-mono text-sm">{{ o.id }}</td>
+        <td class="font-medium">{{ o.title }}</td>
+        <td class="text-sm text-slate-700">
+          <div class="font-medium">{{ o.clientName || ('ID ' + o.clientId) }}</div>
+          <div class="text-slate-500">{{ o.clientDocument || '' }}</div>
+        </td>
+        <td class="text-sm text-slate-700">
+          <div class="font-medium">{{ o.technicianName || ('ID ' + o.technicianId) }}</div>
+          <div class="text-slate-500">{{ o.technicianSpecialty || '' }}</div>
+        </td>
+        <td>
+          <app-order-status-badge [status]="o.status"></app-order-status-badge>
+        </td>
+        <td>
+          <div class="flex flex-wrap gap-2">
+            <button pButton type="button" class="p-button-sm p-button-text" icon="pi pi-pencil" [routerLink]="['/app/orders', o.id, 'edit']"></button>
+            <button pButton type="button" class="p-button-sm p-button-text p-button-danger" icon="pi pi-trash" (click)="confirmDelete(o)"></button>
+
+            <button
+              *ngIf="o.status === 'Pending'"
+              pButton
+              type="button"
+              class="p-button-sm"
+              icon="pi pi-play"
+              label="Iniciar"
+              (click)="setStatus(o, 'InProgress')"
+            ></button>
+
+            <button
+              *ngIf="o.status === 'InProgress'"
+              pButton
+              type="button"
+              class="p-button-sm p-button-success"
+              icon="pi pi-check"
+              label="Finalizar"
+              (click)="setStatus(o, 'Done')"
+            ></button>
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>

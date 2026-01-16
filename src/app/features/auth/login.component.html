@@ -1,0 +1,35 @@
+<div class="min-h-screen flex items-center justify-center p-6">
+  <div class="w-full max-w-md">
+    <div class="mb-6 text-center">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-indigo-400 to-fuchsia-400 shadow"></div>
+      <h1 class="mt-4 text-2xl font-bold">OS Orders</h1>
+      <p class="text-sm text-slate-500">Inicia sesión para administrar órdenes de servicio</p>
+    </div>
+
+    <p-card>
+      <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-4">
+        <div>
+          <label class="text-sm font-medium">Usuario</label>
+          <input pInputText class="w-full" formControlName="username" placeholder="usuario" />
+          <small class="text-red-600" *ngIf="form.controls.username.touched && form.controls.username.invalid">
+            Usuario requerido
+          </small>
+        </div>
+
+        <div>
+          <label class="text-sm font-medium">Contraseña</label>
+          <p-password [feedback]="false" [toggleMask]="true" formControlName="password" inputStyleClass="w-full" styleClass="w-full"></p-password>
+          <small class="text-red-600" *ngIf="form.controls.password.touched && form.controls.password.invalid">
+            Contraseña requerida
+          </small>
+        </div>
+
+        <button pButton type="submit" class="w-full" label="Entrar" icon="pi pi-sign-in" [disabled]="form.invalid || loading"></button>
+      </form>
+    </p-card>
+
+    <div class="mt-4 text-xs text-slate-500 text-center">
+      Configura <span class="font-mono">environment.apiBaseUrl</span> para apuntar al backend.
+    </div>
+  </div>
+</div>

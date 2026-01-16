@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ring: 99 102 241; /* brand-500 */
+}
+
+/* PrimeNG: make tables/forms feel modern */
+.p-card {
+  border-radius: 1rem;
+}
+
+.p-datatable .p-datatable-thead > tr > th {
+  background: transparent;
+  border-width: 0;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.p-datatable .p-datatable-tbody > tr > td {
+  border-width: 0;
+  border-bottom: 1px solid rgb(226 232 240);
+}
+
+.p-inputtext:focus,
+.p-dropdown:focus-within,
+.p-calendar:focus-within {
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25) !important;
+}

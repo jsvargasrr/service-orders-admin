@@ -1,0 +1,20 @@
+<app-page-header title="Dashboard" subtitle="Resumen rápido de órdenes por estado"></app-page-header>
+
+<div *ngIf="summary$ | async as s; else loading" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+  <p-card *ngFor="let item of s; trackBy: trackByStatus" class="shadow-sm">
+    <div class="flex items-center justify-between">
+      <div>
+        <div class="text-xs uppercase tracking-wide text-slate-500">{{ item.status }}</div>
+        <div class="text-3xl font-bold mt-1">{{ item.count }}</div>
+      </div>
+      <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-400 to-fuchsia-400 opacity-90"></div>
+    </div>
+  </p-card>
+</div>
+
+<ng-template #loading>
+  <div class="flex items-center gap-3 text-slate-500">
+    <p-progressSpinner strokeWidth="4" styleClass="w-6 h-6"></p-progressSpinner>
+    <span>Cargando resumen...</span>
+  </div>
+</ng-template>
